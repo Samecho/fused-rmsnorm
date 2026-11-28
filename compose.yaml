@@ -1,0 +1,11 @@
+services:
+  experiment:
+    build: .
+    gpus: all
+    volumes:
+      - cache:/cache
+      - ./out:/work/out
+    command: ["python", "-m", "pytest", "-q"]
+
+volumes:
+  cache:
